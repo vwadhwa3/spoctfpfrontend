@@ -1,6 +1,7 @@
-import { SlidersHorizontal, ChevronDown } from "lucide-react";
+import { SlidersHorizontal } from "lucide-react";
+import SortDropdown from "./SortDropdown.jsx";
 
-/** "Apply filters" button on the left, "Sort by" select on the right. */
+/** "Apply filters" button on the left, "Sort by" dropdown on the right. */
 function ListToolbar({
   onOpenFilters,
   activeFilterCount,
@@ -34,23 +35,10 @@ function ListToolbar({
         </button>
       </div>
 
-      <label className="flex items-center gap-2.5 text-[15px] text-muted">
+      <div className="flex items-center gap-2.5 text-[15px] text-muted">
         Sort by:
-        <span className="relative">
-          <select
-            value={sortBy}
-            onChange={(event) => onSortChange(event.target.value)}
-            className="h-10 cursor-pointer appearance-none rounded-[2px] border border-ink/70 bg-white pl-4 pr-11 text-[15px] text-ink outline-none focus:border-primary focus:ring-1 focus:ring-primary"
-          >
-            {Object.entries(sorters).map(([key, { label }]) => (
-              <option key={key} value={key}>
-                {label}
-              </option>
-            ))}
-          </select>
-          <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink" />
-        </span>
-      </label>
+        <SortDropdown sorters={sorters} value={sortBy} onChange={onSortChange} />
+      </div>
     </div>
   );
 }

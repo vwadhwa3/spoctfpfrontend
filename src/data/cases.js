@@ -158,3 +158,20 @@ export function formatRelativeTime(iso, now = Date.now()) {
   if (hours < 24) return plural(hours, 'hour')
   return plural(Math.floor(hours / 24), 'day')
 }
+
+// Cases without a travel date go last in both directions
+function compareTravelDate(a, b, newestFirst) {
+  if (!a.travelDate && !b.travelDate) return 0
+  if (!a.travelDate) return 1
+  if (!b.travelDate) return -1
+  if (newestFirst) return b.travelDate.localeCompare(a.travelDate)
+  return a.travelDate.localeCompare(b.travelDate)
+}
+
+/** "Sort by" options on the dashboard and the applications list */
+export const SORTERS = {
+  travelNewest: { label: 'Travel date (Newest)', fn: (a, b) => compareTravelDate(a, b, true) },
+  travelOldest: { label: 'Travel date (Oldest)', fn: (a, b) => compareTravelDate(a, b, false) },
+  nameAsc: { label: 'Name (A–Z)', fn: (a, b) => a.name.localeCompare(b.name) },
+  nameDesc: { label: 'Name (Z–A)', fn: (a, b) => b.name.localeCompare(a.name) },
+}

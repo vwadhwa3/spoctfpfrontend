@@ -12,6 +12,7 @@ import { filterOptions, toListCase, useCaseRows } from '../lib/cases.js'
 import {
   CASE_STATES,
   EMPTY_FILTERS,
+  SORTERS,
   countActiveFilters,
   formatDate,
   matchesFilters,
@@ -19,12 +20,6 @@ import {
 } from '../data/cases.js'
 
 const PAGE_SIZE = 7
-
-const SORTERS = {
-  travelDate: { label: 'Travel dates', fn: (a, b) => a.travelDate.localeCompare(b.travelDate) },
-  name: { label: 'Applicant name', fn: (a, b) => a.name.localeCompare(b.name) },
-  updated: { label: 'Last updated', fn: (a, b) => b.updatedAt.localeCompare(a.updatedAt) },
-}
 
 function exportCases(rows) {
   const stateLabel = (row) => row.stateLabel ?? CASE_STATES.find((s) => s.id === row.state)?.label ?? row.state
@@ -42,7 +37,7 @@ function Cases() {
   const cases = useMemo(() => loadState.rows.map(toListCase), [loadState.rows])
   const [search, setSearch] = useState('')
   const [filters, setFilters] = useState(EMPTY_FILTERS)
-  const [sortBy, setSortBy] = useState('travelDate')
+  const [sortBy, setSortBy] = useState('travelNewest')
   const [page, setPage] = useState(1)
   const [filterOpen, setFilterOpen] = useState(false)
 

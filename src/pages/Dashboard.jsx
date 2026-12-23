@@ -8,14 +8,8 @@ import StageColumn from '../components/dashboard/StageColumn.jsx'
 import FilterDrawer from '../components/dashboard/FilterDrawer.jsx'
 import TaskToggle from '../components/dashboard/TaskToggle.jsx'
 import { downloadCsv } from '../lib/csv.js'
-import { STAGES, EMPTY_FILTERS, countActiveFilters, matchesFilters, matchesSearch } from '../data/cases.js'
+import { STAGES, EMPTY_FILTERS, SORTERS, countActiveFilters, matchesFilters, matchesSearch } from '../data/cases.js'
 import { filterOptions, toBoardCards, useCaseRows } from '../lib/cases.js'
-
-const SORTERS = {
-  travelDate: { label: 'Travel dates', fn: (a, b) => a.travelDate.localeCompare(b.travelDate) },
-  name: { label: 'Applicant name', fn: (a, b) => a.name.localeCompare(b.name) },
-  priority: { label: 'Priority', fn: (a, b) => Number(b.highPriority) - Number(a.highPriority) },
-}
 
 function exportCsv(rows) {
   downloadCsv(
@@ -33,7 +27,7 @@ function Dashboard() {
   const options = useMemo(() => filterOptions(cases), [cases])
   const [search, setSearch] = useState('')
   const [filters, setFilters] = useState(EMPTY_FILTERS)
-  const [sortBy, setSortBy] = useState('travelDate')
+  const [sortBy, setSortBy] = useState('travelNewest')
   const [taskView, setTaskView] = useState('all')
   const [filterOpen, setFilterOpen] = useState(false)
 
